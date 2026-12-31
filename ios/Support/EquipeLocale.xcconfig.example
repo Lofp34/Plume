@@ -1,0 +1,6 @@
+// Copier ce fichier vers EquipeLocale.xcconfig et remplacer les valeurs ci-dessous.
+// L’identifiant de l’app doit être unique. Le clavier et l’App Group en dépendent.
+PLUME_ID = org.example.monPlume
+DEVELOPMENT_TEAM = VOTRE_EQUIPE
+// Facultatif, uniquement si le service de lexique est déployé sur votre domaine.
+// PLUME_SYNC_HOST = plume.example.org

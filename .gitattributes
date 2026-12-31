@@ -1,0 +1,13 @@
+* text=auto
+*.sh text eol=lf
+*.swift text eol=lf
+*.js text eol=lf
+*.mjs text eol=lf
+*.a binary
+*.tzf binary
+*.tpar binary
+*.onnx binary
+*.gz binary
+*.bin binary
+*.wasm binary
+*.png binary

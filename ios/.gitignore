@@ -1,0 +1,10 @@
+.build/
+DerivedData/
+*.xcuserstate
+xcuserdata/
+Support/EquipeLocale.xcconfig
+*.mobileprovision
+*.p12
+*.cer
+*.ipa
+*.xcarchive

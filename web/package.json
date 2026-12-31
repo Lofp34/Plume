@@ -1,0 +1,9 @@
+{
+  "name": "plume-web",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node tests/assets.mjs && node tests/format.mjs && node tests/diction.mjs && node tests/mic.mjs",
+    "test:webkit": "node tests/mic-webkit.cjs && node tests/recovery.cjs && node tests/lex-sync.cjs"
+  }
+}

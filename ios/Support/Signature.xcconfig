@@ -1,0 +1,4 @@
+// Identifiants génériques de simulation. Personnaliser dans EquipeLocale.xcconfig.
+PLUME_ID = org.example.Plume
+PLUME_SYNC_HOST =
+#include? "EquipeLocale.xcconfig"

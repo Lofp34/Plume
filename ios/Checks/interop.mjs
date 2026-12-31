@@ -1,0 +1,25 @@
+import assert from 'node:assert/strict';
+import { createHash, createCipheriv, createDecipheriv, randomBytes } from 'node:crypto';
+import { execFileSync } from 'node:child_process';
+
+const code = '000102030405060708090a0b0c0d0e0f';
+const derive = name => createHash('sha256').update('plume-v1:' + name + ':' + code).digest();
+const key = derive('encryption');
+const item = {from:"l'été de test", to:"Été", enabled:true, agent:false, deleted:false, rev:1, device:"bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb"};
+const data = JSON.stringify({version:1, entries:[item]});
+const nonce = randomBytes(12);
+const cipher = createCipheriv('aes-256-gcm', key, nonce);
+const box = Buffer.concat([nonce,cipher.update(data,'utf8'),cipher.final(),cipher.getAuthTag()]).toString('base64');
+const [token, sealed] = execFileSync(process.argv[2], [box], {encoding:'utf8'}).trim().split('\n');
+assert.equal(token,derive('access').toString('hex'));
+const bytes = Buffer.from(sealed,'base64');
+const decipher = createDecipheriv('aes-256-gcm',key,bytes.subarray(0,12));
+decipher.setAuthTag(bytes.subarray(-16));
+const doc = JSON.parse(Buffer.concat([decipher.update(bytes.subarray(12,-16)),decipher.final()]).toString());
+assert.deepEqual(Object.keys(doc).sort(), ['entries','version']);
+assert.equal(doc.version,1);
+assert.equal(doc.entries.length,2);
+assert.deepEqual(doc.entries[1],item);
+assert.equal(doc.entries[0].to,'Charlène');
+assert.equal(doc.entries[0].rev,1);
+console.log('Lexique vérifié avec des données fictives. Chiffrement Node ↔ Swift, fusion, reprise hors ligne et conflit HTTP simulé.');

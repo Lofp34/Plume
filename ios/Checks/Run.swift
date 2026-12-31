@@ -1,0 +1,37 @@
+import Foundation
+@main struct Check {
+    static func main() throws {
+        let root = URL(fileURLWithPath:FileManager.default.currentDirectoryPath)
+        let assets = root.appendingPathComponent("Assets")
+        let rules = Rules(file:assets.appendingPathComponent("Regles.js"))
+        precondition(Rule.standard.isEmpty)
+        precondition(rules.correct("Exemple à tester") == "Exemple à tester")
+        rules.update([Rule(from:"Terre rouge",to:"Terre-Rouge")])
+        precondition(rules.correct("À Terre rouge") == "À Terre-Rouge")
+        precondition(rules.shorten("C’est fait. Un essai !",sentence:false) == "C’est fait. Un")
+        precondition(rules.shorten("C’est fait. Un essai !",sentence:true) == "C’est fait.")
+        precondition(rules.format("bonjour Paul, merci pour ton retour", mode:.reply) == "Bonjour Paul,\n\nMerci pour ton retour.")
+        precondition(rules.format("merci pour ce point! oui?", mode:.comment) == "Merci pour ce point ! Oui ?")
+        precondition(rules.format("une piste. un avis?",mode:.post) == "Une piste.\n\nUn avis ?")
+        print("Lexique et trois formats vérifiés sous JavaScriptCore")
+        let folder=FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        try FileManager.default.createDirectory(at:folder,withIntermediateDirectories:false)
+        defer { try? FileManager.default.removeItem(at:folder) }
+        let app = Bridge(folder:folder)
+        let keyboard = Bridge(folder:folder)
+        let id = UUID()
+        try app.publish(Snapshot(id:id,phase:.live,text:"Brouillon"))
+        precondition(keyboard.read()?.text=="Brouillon")
+        try keyboard.send(.stop,id:UUID())
+        precondition(app.poll(for:id)==nil)
+        try keyboard.send(.removeWord,id:id)
+        precondition(app.poll(for:id) == .removeWord)
+        precondition(app.poll(for:id)==nil)
+        try keyboard.send(.stop,id:id)
+        precondition(app.poll(for:id) == .stop)
+        try app.publish(Snapshot(id:id,phase:.ready,text:"Résultat",stamp:Date().addingTimeInterval(-601)))
+        precondition(keyboard.read()==nil)
+        app.clear()
+        print("Échange app-clavier, rejet d’une ancienne commande et expiration vérifiés")
+    }
+}

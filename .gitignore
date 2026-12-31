@@ -1,0 +1,28 @@
+# Réglages privés et secrets
+.env
+.env.*
+!.env.example
+.vercel/
+*.pem
+*.key
+*.p12
+*.p8
+*.cer
+*.mobileprovision
+*.provisionprofile
+EquipeLocale.xcconfig
+Code-Plume.txt
+
+# Construction et état local
+node_modules/
+.build/
+DerivedData/
+xcuserdata/
+*.xcuserstate
+*.ipa
+*.xcarchive/
+*.dSYM/
+*.app/
+*.log
+__pycache__/
+.DS_Store
