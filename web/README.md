@@ -55,3 +55,9 @@ npm run test:webkit
 ```
 
 Les [licences du moteur et des modèles](public/licences.txt) sont aussi accessibles depuis l’aide de Plume.
+
+## Démo GitHub Pages
+
+[Essayer Plume](https://lofp34.github.io/Plume/) ou [consulter les fichiers publiés](https://github.com/Lofp34/Plume/tree/gh-pages). La démo utilise uniquement des fichiers statiques. La synchronisation reste désactivée.
+
+Pour reproduire le contenu de la branche `gh-pages` depuis la racine du dépôt, exécute `node web/tools/pages.mjs ../plume-demo`. Le dossier de destination doit être nouveau. Pour un autre site, adapte les liens de partage dans ce script. Une mise à jour du code de la branche `main` ne modifie pas automatiquement la démo.
